@@ -1,0 +1,451 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AP CSP Study Hub</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #eef4f0;
+            margin: 0;
+            color: #203b30;
+        }
+
+        header {
+            background: #174d38;
+            color: white;
+            text-align: center;
+            padding: 30px;
+        }
+
+        header h1 {
+            margin-bottom: 8px;
+        }
+
+        nav {
+            background: #226448;
+            padding: 15px;
+            text-align: center;
+        }
+
+        button {
+            background: #287653;
+            color: white;
+            border: none;
+            padding: 12px 18px;
+            margin: 5px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        nav button {
+            background: white;
+            color: #174d38;
+            font-weight: bold;
+        }
+
+        button:hover {
+            opacity: 0.8;
+        }
+
+        main {
+            max-width: 850px;
+            margin: 30px auto;
+            padding: 15px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            margin-bottom: 20px;
+            border-radius: 12px;
+            box-shadow: 0 3px 10px #00000012;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        h2 {
+            color: #174d38;
+        }
+
+        .answer {
+            display: block;
+            width: 100%;
+            margin: 10px 0;
+            text-align: left;
+            background: #e5f0e9;
+            color: #203b30;
+        }
+
+        .answer:hover {
+            background: #cce3d4;
+        }
+
+        #content {
+            line-height: 1.6;
+        }
+
+        .topic {
+            border-left: 5px solid #287653;
+            padding-left: 15px;
+            margin: 20px 0;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #607568;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>AP CSP Study Hub</h1>
+    <p>Your guide to AP Computer Science Principles</p>
+</header>
+
+<nav>
+    <button onclick="showHome()">Home</button>
+    <button onclick="showTopics()">Study Topics</button>
+    <button onclick="showVocabulary()">Vocabulary</button>
+    <button onclick="showFlashcards()">Flashcards</button>
+    <button onclick="showQuiz()">Practice Quiz</button>
+    <button onclick="showScore()">View Quiz Score</button>
+</nav>
+
+<main>
+
+    <div class="card" id="home">
+        <h2>Welcome to the Study Hub!</h2>
+        <p>
+            Use this website to review important AP Computer Science
+            Principles concepts, practice vocabulary, and test your knowledge.
+        </p>
+        <h3>What can you study?</h3>
+        <ul>
+            <li>Creative Development</li>
+            <li>Data</li>
+            <li>Algorithms and Programming</li>
+            <li>Computer Systems and Networks</li>
+            <li>Impact of Computing</li>
+        </ul>
+        <p>Choose a section from the menu above to get started.</p>
+    </div>
+
+    <div class="card hidden" id="content">
+        <h2 id="heading"></h2>
+        <div id="details"></div>
+    </div>
+
+</main>
+
+<footer>
+    AP CSP Study Hub | Created for AP Computer Science Principles
+</footer>
+
+<script>
+
+    function openSection(title, content) {
+        document.getElementById("home").classList.add("hidden");
+        document.getElementById("content").classList.remove("hidden");
+        document.getElementById("heading").innerText = title;
+        document.getElementById("details").innerHTML = content;
+    }
+
+    function showHome() {
+        document.getElementById("home").classList.remove("hidden");
+        document.getElementById("content").classList.add("hidden");
+    }
+
+    // STUDY TOPICS
+
+    function showTopics() {
+        openSection("AP CSP Study Topics",
+
+            `<div class="topic">
+        <h3>1. Creative Development</h3>
+        <p>Focuses on designing, developing, and testing computer programs.
+        Programmers use collaboration, planning, and feedback to improve
+        their programs.</p>
+        </div>
+
+        <div class="topic">
+        <h3>2. Data</h3>
+        <p>Explores how computers collect, store, process, and use data.
+        Computers use data to identify patterns, make predictions, and
+        communicate information.</p>
+        </div>
+
+        <div class="topic">
+        <h3>3. Algorithms and Programming</h3>
+        <p>Explains how algorithms and programming languages are used
+        to solve problems. Important concepts include variables,
+        conditionals, loops, and procedures.</p>
+        </div>
+
+        <div class="topic">
+        <h3>4. Computer Systems and Networks</h3>
+        <p>Explores how computers communicate and exchange information.
+        Topics include the internet, networks, protocols, and how
+        information travels between devices.</p>
+        </div>
+
+        <div class="topic">
+        <h3>5. Impact of Computing</h3>
+        <p>Examines how technology affects individuals and society.
+        Topics include privacy, security, accessibility, and the
+        positive and negative effects of computing.</p>
+        </div>`);
+    }
+
+    // VOCABULARY
+
+    function showVocabulary() {
+        openSection("AP CSP Vocabulary",
+
+            `<div class="topic">
+        <h3>Algorithm</h3>
+        <p>A set of step-by-step instructions used to solve a problem.</p>
+        </div>
+
+        <div class="topic">
+        <h3>Variable</h3>
+        <p>A named storage location that holds a value.</p>
+        </div>
+
+        <div class="topic">
+        <h3>Boolean</h3>
+        <p>A data type that can only have a value of true or false.</p>
+        </div>
+
+        <div class="topic">
+        <h3>List</h3>
+        <p>A collection of multiple pieces of data stored together.</p>
+        </div>
+
+        <div class="topic">
+        <h3>Iteration</h3>
+        <p>The repetition of instructions using a loop.</p>
+        </div>
+
+        <div class="topic">
+        <h3>Selection</h3>
+        <p>Using a condition to decide which instructions will run.</p>
+        </div>
+
+        <div class="topic">
+        <h3>Abstraction</h3>
+        <p>Removing unnecessary details to make a problem easier to understand.</p>
+        </div>
+
+        <div class="topic">
+        <h3>Parameter</h3>
+        <p>A variable that receives information passed into a procedure.</p>
+        </div>
+
+        <div class="topic">
+        <h3>Procedure</h3>
+        <p>A named group of instructions that performs a specific task.</p>
+        </div>
+
+        <div class="topic">
+        <h3>Binary</h3>
+        <p>A number system that uses only the digits 0 and 1.</p>
+        </div>
+
+        <div class="topic">
+        <h3>Internet Protocol (IP)</h3>
+        <p>A set of rules used to send information between devices on a network.</p>
+        </div>
+
+        <div class="topic">
+        <h3>Encryption</h3>
+        <p>The process of converting information into a form that
+        unauthorized people cannot easily understand.</p>
+        </div>`);
+    }
+
+    // FLASHCARDS
+
+    const flashcards = [
+        ["Algorithm", "A set of step-by-step instructions used to solve a problem."],
+        ["Variable", "A named storage location that holds a value."],
+        ["Boolean", "A data type that can only be true or false."],
+        ["Iteration", "Repeating instructions using a loop."],
+        ["Selection", "Using a condition to choose which code runs."],
+        ["Abstraction", "Removing unnecessary details to simplify a problem."],
+        ["Procedure", "A named group of instructions that performs a task."],
+        ["Binary", "A number system that uses only 0 and 1."]
+    ];
+
+    let flashcardIndex = 0;
+
+    function showFlashcards() {
+        flashcardIndex = 0;
+        displayFlashcard();
+    }
+
+    function displayFlashcard() {
+        openSection("Practice Flashcards",
+
+            `<h3>${flashcards[flashcardIndex][0]}</h3>
+        <p id="definition">Try to remember the definition!</p>
+        <button onclick="revealDefinition()">Reveal Definition</button>
+        <button onclick="nextFlashcard()">Next Flashcard</button>
+        <p>Card ${flashcardIndex + 1} of ${flashcards.length}</p>`);
+    }
+
+    function revealDefinition() {
+        document.getElementById("definition").innerText =
+            flashcards[flashcardIndex][1];
+    }
+
+    function nextFlashcard() {
+        flashcardIndex = (flashcardIndex + 1) % flashcards.length;
+        displayFlashcard();
+    }
+
+    // FIVE-QUESTION QUIZ
+
+    const questions = [
+        {
+            question: "What is an algorithm?",
+            choices: [
+                "A type of computer",
+                "A set of step-by-step instructions",
+                "A programming language",
+                "A computer network"
+            ],
+            answer: 1
+        },
+        {
+            question: "Which data type stores true or false?",
+            choices: ["String", "Integer", "Boolean", "Double"],
+            answer: 2
+        },
+        {
+            question: "What is iteration?",
+            choices: [
+                "Repeating instructions",
+                "Deleting information",
+                "Creating a variable",
+                "Storing data"
+            ],
+            answer: 0
+        },
+        {
+            question: "What is abstraction?",
+            choices: [
+                "Adding unnecessary details",
+                "Repeating code",
+                "Removing unnecessary details",
+                "Changing a variable"
+            ],
+            answer: 2
+        },
+        {
+            question: "Which of these is an example of a network?",
+            choices: [
+                "A single calculator",
+                "Connected computers sharing information",
+                "A printed document",
+                "A keyboard"
+            ],
+            answer: 1
+        }
+    ];
+
+    let currentQuestion = 0;
+    let score = 0;
+    let quizFinished = false;
+    let selectedAnswer = false;
+
+    function showQuiz() {
+        currentQuestion = 0;
+        score = 0;
+        quizFinished = false;
+        selectedAnswer = false;
+        displayQuestion();
+    }
+
+    function displayQuestion() {
+        let q = questions[currentQuestion];
+
+        let html = `<h3>Question ${currentQuestion + 1} of 5</h3>
+                    <p>${q.question}</p>`;
+
+        for (let i = 0; i < q.choices.length; i++) {
+            html += `<button class="answer"
+                     onclick="checkAnswer(${i})">
+                     ${String.fromCharCode(65 + i)}. ${q.choices[i]}
+                     </button>`;
+        }
+
+        html += `<p id="feedback"></p>
+                 <button id="nextButton" class="hidden"
+                 onclick="nextQuestion()">Next Question</button>`;
+
+        openSection("AP CSP Practice Quiz", html);
+    }
+
+    function checkAnswer(choice) {
+        if (selectedAnswer) return;
+
+        selectedAnswer = true;
+
+        if (choice === questions[currentQuestion].answer) {
+            score++;
+            document.getElementById("feedback").innerText =
+                "Correct! Great job.";
+        } else {
+            document.getElementById("feedback").innerText =
+                "Incorrect. The correct answer is: " +
+                questions[currentQuestion].choices[
+                    questions[currentQuestion].answer
+                    ];
+        }
+
+        document.getElementById("nextButton").classList.remove("hidden");
+    }
+
+    function nextQuestion() {
+        currentQuestion++;
+        selectedAnswer = false;
+
+        if (currentQuestion < questions.length) {
+            displayQuestion();
+        } else {
+            quizFinished = true;
+            openSection("Quiz Complete!",
+                `<h3>Your Final Score: ${score}/5</h3>
+                <p>You completed all five questions!</p>
+                <button onclick="showQuiz()">Retake Quiz</button>
+                <button onclick="showScore()">View Score</button>`);
+        }
+    }
+
+    // VIEW QUIZ SCORE
+
+    function showScore() {
+        if (!quizFinished) {
+            openSection("Quiz Score",
+                "<p>You have not completed a quiz yet. Finish all five questions to see your score.</p>");
+        } else {
+            openSection("Quiz Score",
+                `<h3>Your most recent score: ${score}/5</h3>
+                <p>Correct answers: ${score}</p>
+                <p>Incorrect answers: ${5 - score}</p>
+                <button onclick="showQuiz()">Retake Quiz</button>`);
+        }
+    }
+
+</script>
+
+</body>
+</html>
